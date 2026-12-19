@@ -340,18 +340,17 @@ This project was developed with assistance from the Code0 VS Code Extension. Her
 
 **Outcome:** Production-ready containerization with minimal image sizes and reliable orchestration.
 
-## 🧪 Testing Checklist
+## 🧪 Testing and Verification
 
-- [ ] User registration and login flow
-- [ ] JWT token refresh mechanism
-- [ ] Workout CRUD operations
-- [ ] Exercise library browsing and custom exercises
-- [ ] Goal creation with milestones
-- [ ] Progress tracking and analytics charts
-- [ ] Responsive design on mobile/tablet/desktop
-- [ ] Docker build and deployment
-- [ ] MongoDB Atlas connection
-- [ ] Error handling and validation
+- `npm run build` completes successfully. Vite reports a bundle-size advisory for the existing client bundle.
+- Manual browser checks covered login and registration, dashboard charts, workouts, exercises, goals, and analytics; no page errors were observed.
+- API workflows and MongoDB-backed data operations were exercised against the local development database.
+- The server Jest command currently finds no test suites. Comprehensive responsive-device, Docker deployment, and MongoDB Atlas checks were not performed.
+
+## ⚠️ Known Limitations
+
+- The Profile and Settings pages are not implemented.
+- The Forgot Password link is present, but password recovery is not implemented.
 
 ## 📝 License
 
