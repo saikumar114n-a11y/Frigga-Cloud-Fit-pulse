@@ -9,7 +9,7 @@ const Login = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
 
-  const { login } = useAuth();
+  const { login, error } = useAuth();
   const navigate = useNavigate();
 
   const validate = () => {
@@ -103,6 +103,12 @@ const Login = () => {
               {errors.password && <p className="text-sm text-red-600 mt-1">{errors.password}</p>}
             </div>
           </div>
+
+          {error && (
+            <p role="alert" className="p-3 text-sm text-red-700 bg-red-50 border border-red-200 rounded-lg">
+              {error}
+            </p>
+          )}
 
           <div className="flex items-center justify-between">
             <div className="flex items-center">

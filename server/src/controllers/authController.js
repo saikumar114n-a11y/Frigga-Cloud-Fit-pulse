@@ -111,7 +111,11 @@ export const logout = asyncHandler(async (req, res, next) => {
 });
 
 export const refreshToken = asyncHandler(async (req, res, next) => {
-  const { refreshToken } = req.cookies;
+  const authorization = req.get('Authorization');
+  const bearerToken = authorization?.startsWith('Bearer ')
+    ? authorization.slice('Bearer '.length)
+    : null;
+  const refreshToken = req.cookies?.refreshToken || req.body?.refreshToken || bearerToken;
 
   if (!refreshToken) {
     return next(new AppError('Refresh token not provided', 401));
@@ -122,6 +126,10 @@ export const refreshToken = asyncHandler(async (req, res, next) => {
     decoded = jwt.verify(refreshToken, process.env.JWT_REFRESH_SECRET || 'your-refresh-secret');
   } catch (error) {
     return next(new AppError('Invalid or expired refresh token', 401));
+  }
+
+  if (decoded.type !== 'refresh') {
+    return next(new AppError('Invalid refresh token', 401));
   }
 
   const user = await User.findById(decoded.userId).select('+refreshTokens');

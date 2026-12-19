@@ -15,7 +15,7 @@ const Register = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
 
-  const { register } = useAuth();
+  const { register, error } = useAuth();
   const navigate = useNavigate();
 
   const validate = () => {
@@ -202,6 +202,12 @@ const Register = () => {
             />
             {errors.confirmPassword && <p className="text-sm text-red-600 mt-1">{errors.confirmPassword}</p>}
           </div>
+
+          {error && (
+            <p role="alert" className="p-3 text-sm text-red-700 bg-red-50 border border-red-200 rounded-lg">
+              {error}
+            </p>
+          )}
 
           <button
             type="submit"

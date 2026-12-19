@@ -45,7 +45,12 @@ export const AuthProvider = ({ children }) => {
       setUser(userData);
       return { success: true };
     } catch (err) {
-      const message = err.response?.data?.message || 'Login failed';
+      const message = err.response?.data?.message
+        || (err.response?.status >= 500
+          ? 'The sign-in service is unavailable. Please try again later.'
+          : !err.response
+            ? 'Could not reach the sign-in service. Check that the app server is running.'
+            : 'Login failed');
       setError(message);
       return { success: false, message };
     }
@@ -64,7 +69,12 @@ export const AuthProvider = ({ children }) => {
       setUser(newUser);
       return { success: true };
     } catch (err) {
-      const message = err.response?.data?.message || 'Registration failed';
+      const message = err.response?.data?.message
+        || (err.response?.status >= 500
+          ? 'The registration service is unavailable. Please try again later.'
+          : !err.response
+            ? 'Could not reach the registration service. Check that the app server is running.'
+            : 'Registration failed');
       setError(message);
       return { success: false, message };
     }

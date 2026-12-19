@@ -199,7 +199,10 @@ body {
     @apply relative inline-block;
   }
   .dropdown-menu {
-    @apply absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-100 py-1 z-50;
+    @apply hidden absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-100 py-1 z-50;
+  }
+  .dropdown:focus-within .dropdown-menu {
+    @apply block;
   }
   .dropdown-item {
     @apply px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 flex items-center gap-2;

@@ -100,7 +100,8 @@ const doughnutChartOptions = {
   },
 };
 
-const generateGradient = (ctx, color1, color2) => {
+const generateGradient = (context, color1, color2) => {
+  const ctx = context?.chart?.ctx;
   if (!ctx) return color1;
   const gradient = ctx.createLinearGradient(0, 0, 0, 256);
   gradient.addColorStop(0, color1);

@@ -2,7 +2,6 @@ import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useAnalytics } from '../hooks/useAnalytics';
-import { useWorkouts } from '../hooks/useWorkouts';
 import { useGoals } from '../hooks/useGoals';
 import DashboardStats from '../components/DashboardStats';
 import {
@@ -16,20 +15,22 @@ import {
 
 const Dashboard = () => {
   const { user } = useAuth();
-  const { dashboardStats, fetchDashboardStats, loading: statsLoading } = useAnalytics();
-  const { recentWorkouts, upcomingWorkouts, fetchWorkouts, loading: workoutsLoading } = useWorkouts();
+  const {
+    dashboardStats,
+    progressCharts,
+    fetchDashboardStats,
+    fetchProgressCharts,
+    loading: statsLoading,
+  } = useAnalytics();
   const { goals: activeGoals, fetchGoals, loading: goalsLoading } = useGoals();
+  const recentWorkouts = dashboardStats?.recentWorkouts || [];
+  const upcomingWorkouts = dashboardStats?.upcomingWorkouts || [];
 
   useEffect(() => {
     fetchDashboardStats();
-    fetchWorkouts({ limit: 5, sortBy: 'completedAt', sortOrder: 'desc', status: 'completed' });
-    fetchWorkouts({ limit: 5, status: 'planned' }).then(res => {
-      if (res.success) {
-        // upcomingWorkouts is set by the hook
-      }
-    });
+    fetchProgressCharts('month');
     fetchGoals({ status: 'active', limit: 4 });
-  }, [fetchDashboardStats, fetchWorkouts, fetchGoals]);
+  }, [fetchDashboardStats, fetchProgressCharts, fetchGoals]);
 
   if (statsLoading) {
     return (
@@ -69,18 +70,18 @@ const Dashboard = () => {
         <DashboardStats stats={dashboardStats} />
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-          <WorkoutFrequencyChart data={dashboardStats?.charts?.workoutsByDayOfWeek || []} />
-          <VolumeChart data={dashboardStats?.charts?.volumeOverTime || []} />
+          <WorkoutFrequencyChart data={progressCharts?.workoutsByDayOfWeek || []} />
+          <VolumeChart data={progressCharts?.volumeOverTime || []} />
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
-          <DurationChart data={dashboardStats?.charts?.durationOverTime || []} />
-          <WorkoutTypeChart data={dashboardStats?.charts?.workoutsByType || []} />
-          <MuscleGroupChart data={dashboardStats?.charts?.muscleGroupDistribution || []} />
+          <DurationChart data={progressCharts?.durationOverTime || []} />
+          <WorkoutTypeChart data={progressCharts?.workoutsByType || []} />
+          <MuscleGroupChart data={progressCharts?.muscleGroupDistribution || []} />
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-          <WeeklyActivityChart data={dashboardStats?.charts?.workoutsByDayOfWeek || []} />
+          <WeeklyActivityChart data={progressCharts?.workoutsByDayOfWeek || []} />
           <div className="card">
             <div className="card-header flex items-center justify-between">
               <h3 className="text-lg font-semibold text-gray-900">Active Goals</h3>

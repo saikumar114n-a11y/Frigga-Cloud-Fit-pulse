@@ -115,11 +115,8 @@ export const updateGoal = asyncHandler(async (req, res, next) => {
     }
   });
 
-  const updatedGoal = await Goal.findByIdAndUpdate(
-    req.params.id,
-    updates,
-    { new: true, runValidators: true }
-  );
+  goal.set(updates);
+  const updatedGoal = await goal.save();
 
   logger.info(`Goal updated: ${updatedGoal.name} by user ${req.user._id}`);
 
