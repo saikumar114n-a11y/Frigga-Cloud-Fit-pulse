@@ -76,6 +76,24 @@ fitpulse/
 - **Docker Compose** - Multi-container orchestration
 - **Nginx** - Reverse proxy for production
 
+## 📸 Demo
+
+Screenshots and a 50-second walkthrough video are available in [`docs/demo`](./docs/demo).
+
+| Login | Dashboard |
+| --- | --- |
+| ![FitPulse login](./docs/demo/01-login.png) | ![FitPulse dashboard](./docs/demo/02-dashboard.png) |
+
+| Workouts | Exercises |
+| --- | --- |
+| ![FitPulse workouts](./docs/demo/03-workouts.png) | ![FitPulse exercises](./docs/demo/04-exercises.png) |
+
+| Goals | Analytics |
+| --- | --- |
+| ![FitPulse goals](./docs/demo/05-goals.png) | ![FitPulse analytics](./docs/demo/06-analytics.png) |
+
+[Watch the 50-second demo video](./docs/demo/fitpulse-overview-50s.webm).
+
 ## 📦 Quick Start
 
 ### Prerequisites
